@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do you love me?</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif, cursive;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #fce4ec;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+
+        .gif-container img {
+            width: 150px;
+            height: 150px;
+            object-fit: contain;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 25px;
+            font-size: 22px;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            border: none;
+            padding: 12px 25px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        #yes-btn {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        #no-btn {
+            background-color: #f44336;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="gif-container">
+            <img id="gif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExaWV3d2ZpYndsdXF4ZHcxYzh4Mm5tbXQ3NmV3ZGt4M2JuZnEzcjJyeCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/cLS1cfxvGOPVpf9g3y/giphy.gif" alt="cute panda">
+        </div>
+        <h2 id="question">Do you love me? 💔</h2>
+        <div class="btn-group">
+            <button id="yes-btn">YES ❤️</button>
+            <button id="no-btn">No</button>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById("no-btn");
+        const yesBtn = document.getElementById("yes-btn");
+        const question = document.getElementById("question");
+        const gif = document.getElementById("gif");
+
+        // ဗီဒီယိုထဲကအတိုင်း ပြောင်းလဲမယ့် စာကြောင်းများနှင့် GIF ပုံများ
+        const prompts = [
+            { text: "Are you sure? 🥺", gif: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExaWV3d2ZpYndsdXF4ZHcxYzh4Mm5tbXQ3NmV3ZGt4M2JuZnEzcjJyeCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/cLS1cfxvGOPVpf9g3y/giphy.gif" },
+            { text: "Think again please... 💔", gif: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHYxdXZsb2RxMnFwMm5veDByZXV6ZGhhZnV4bm11OWM3eWZ2Mnp2NyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/L95A92zV8G464/giphy.gif" },
+            { text: "Don't do this to me 🥺", gif: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbmZ0bmQxdmF0a3dqb2FzcnJ5N3Yya24zbTZpbmh3YXdseTNmNWFneCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/d2lcHJTG5Tpwpm8w/giphy.gif" },
+            { text: "You are breaking my heart... 💔", gif: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMG04ZjRsbXNpdXBhNG5udGJmOWtwbzMzeW42dHFwM3ltdTBjcTRiMiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/BEob5060J2y5v1rdvs/giphy.gif" },
+            { text: "Just say YES please! 🥺", gif: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbjRpd2h1cmNmYW5sbXo5NW4ycHZ3OHIxa3RxamJ2eTBxb3hxbWZqdiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/26fPIP3G7y816jM1W/giphy.gif" },
+            { text: "okok ဒါလောက်ဆို လက်ထပ်ကြစို့ 💖", gif: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNGhsdWZkcmxvbThubmdtNGswcjAxcnhldTVyNm11N3M2amdzbWhzOCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/MDJ9IbxxvDUQM/giphy.gif" }
+        ];
+
+        let count = 0;
+        let yesSize = 18;
+        let noSize = 18;
+
+        noBtn.addEventListener("click", () => {
+            if (count < prompts.length) {
+                // စာနဲ့ GIF ပြောင်းခြင်း
+                question.innerText = prompts[count].text;
+                gif.src = prompts[count].gif;
+
+                // YES ခလုတ် ကြီးလာပြီး No ခလုတ် သေးသွားခြင်း
+                yesSize += 12;
+                noSize = Math.max(noSize - 2, 8); // No ခလုတ် အလွန်သေးမသွားအောင် ထိန်းထားခြင်း
+
+                yesBtn.style.fontSize = `${yesSize}px`;
+                yesBtn.style.padding = `${yesSize / 1.5}px ${yesSize * 1.5}px`;
+                
+                noBtn.style.fontSize = `${noSize}px`;
+                noBtn.style.padding = `${noSize / 1.5}px ${noSize}px`;
+
+                count++;
+            }
+        });
+
+        // YES ခလုတ်နှိပ်လိုက်ရင် ပြမယ့် message
+        yesBtn.addEventListener("click", () => {
+            question.innerText = "Yay! I love you too!! ❤️🥰";
+            gif.src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNGhsdWZkcmxvbThubmdtNGswcjAxcnhldTVyNm11N3M2amdzbWhzOCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/MDJ9IbxxvDUQM/giphy.gif";
+            document.querySelector(".btn-group").style.display = "none";
+        });
+    </script>
+</body>
+</html>
